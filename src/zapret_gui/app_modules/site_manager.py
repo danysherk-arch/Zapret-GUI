@@ -112,23 +112,23 @@ class SiteManagerTutorialDialog(StyledDialog):
                 border: 1px solid rgba(255,255,255,0.14);
                 border-radius: 8px;
                 background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
-                    stop:0 rgba(54,64,61,240),
-                    stop:0.52 rgba(28,35,33,240),
-                    stop:1 rgba(33,79,51,238));
-                color: #f6fff8;
+                    stop:0 rgba(52,40,38,240),
+                    stop:0.52 rgba(26,20,19,240),
+                    stop:1 rgba(64,20,18,238));
+                color: #f0edea;
                 font-weight: 600;
             }
             QPushButton:hover {
-                border-color: rgba(45,180,95,0.72);
+                border-color: rgba(255,32,32,0.72);
                 background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
-                    stop:0 rgba(62,74,70,242),
+                    stop:0 rgba(58,44,42,242),
                     stop:0.52 rgba(34,44,40,242),
-                    stop:1 rgba(42,104,63,240));
+                    stop:1 rgba(143,18,18,240));
             }
             QPushButton:pressed {
                 background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
-                    stop:0 rgba(28,35,33,245),
-                    stop:1 rgba(38,96,58,242));
+                    stop:0 rgba(26,20,19,245),
+                    stop:1 rgba(80,24,22,242));
             }
         """)
 
@@ -174,19 +174,19 @@ class SiteManagerTutorialDialog(StyledDialog):
         if self.lang == "ru":
             return """
                 <html><body style="font-family:Segoe UI; font-size:10.5pt; color:#efefef;">
-                <div style="background:rgba(45,180,95,0.10); border:1px solid rgba(45,180,95,0.28); border-radius:12px; padding:12px; margin-bottom:10px;">
+                <div style="background:rgba(255,32,32,0.10); border:1px solid rgba(255,32,32,0.28); border-radius:12px; padding:12px; margin-bottom:10px;">
                     <b>Что делает это окно</b><br>
                     Здесь можно быстро добавлять в обход и домены, и IP, либо исключать их из обработки.
                 </div>
                 <div style="margin-bottom:10px;">
                     <b>1. Верхний переключатель</b><br>
-                    <span style="color:#bfbfbf;">Домены</span> — работа со списками доменов и сайтов.<br>
-                    <span style="color:#bfbfbf;">IP</span> — работа со списками IP-адресов и подсетей.
+                    <span style="color:#b8b2ac;">Домены</span> — работа со списками доменов и сайтов.<br>
+                    <span style="color:#b8b2ac;">IP</span> — работа со списками IP-адресов и подсетей.
                 </div>
                 <div style="margin-bottom:10px;">
                     <b>2. Переключатель ниже</b><br>
-                    <span style="color:#bfbfbf;">Добавление</span> — запись попадёт в пользовательский список обхода текущего режима.<br>
-                    <span style="color:#bfbfbf;">Исключения</span> — запись попадёт в список исключений текущего режима.
+                    <span style="color:#b8b2ac;">Добавление</span> — запись попадёт в пользовательский список обхода текущего режима.<br>
+                    <span style="color:#b8b2ac;">Исключения</span> — запись попадёт в список исключений текущего режима.
                 </div>
                 <div style="margin-bottom:10px;">
                     <b>3. Кнопки сверху</b><br>
@@ -213,19 +213,19 @@ class SiteManagerTutorialDialog(StyledDialog):
             """
         return """
             <html><body style="font-family:Segoe UI; font-size:10.5pt; color:#efefef;">
-            <div style="background:rgba(45,180,95,0.10); border:1px solid rgba(45,180,95,0.28); border-radius:12px; padding:12px; margin-bottom:10px;">
+            <div style="background:rgba(255,32,32,0.10); border:1px solid rgba(255,32,32,0.28); border-radius:12px; padding:12px; margin-bottom:10px;">
                 <b>What this window does</b><br>
                 Use it to add both domains and IPs to the bypass lists or exclude them from processing.
             </div>
             <div style="margin-bottom:10px;">
                 <b>1. Top switch</b><br>
-                <span style="color:#bfbfbf;">Domains</span> works with domain and site lists.<br>
-                <span style="color:#bfbfbf;">IP</span> works with IP address and subnet lists.
+                <span style="color:#b8b2ac;">Domains</span> works with domain and site lists.<br>
+                <span style="color:#b8b2ac;">IP</span> works with IP address and subnet lists.
             </div>
             <div style="margin-bottom:10px;">
                 <b>2. Switch below</b><br>
-                <span style="color:#bfbfbf;">Additions</span> sends the current value type into the user bypass list.<br>
-                <span style="color:#bfbfbf;">Excludes</span> sends the current value type into the exclude list.
+                <span style="color:#b8b2ac;">Additions</span> sends the current value type into the user bypass list.<br>
+                <span style="color:#b8b2ac;">Excludes</span> sends the current value type into the exclude list.
             </div>
             <div style="margin-bottom:10px;">
                 <b>3. Top buttons</b><br>
@@ -275,7 +275,7 @@ class SiteManagerDialog(StyledDialog):
 
             painter = QPainter(self)
             painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
-            outline = QColor("#2db45f")
+            outline = QColor("#ff2020")
             outline.setAlpha(self._attention_alpha)
             pen = QPen(outline, 2)
             painter.setPen(pen)
@@ -298,7 +298,7 @@ class SiteManagerDialog(StyledDialog):
 
             item_rect = QRectF(option.rect)
             icon_rect = self.dialog._visit_icon_rect(option.rect)
-            color = QColor("#2db45f") if not index.data(Qt.ItemDataRole.CheckStateRole) else QColor("#43c879")
+            color = QColor("#ff2020") if not index.data(Qt.ItemDataRole.CheckStateRole) else QColor("#ff4d4d")
 
             painter.save()
             painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
@@ -375,26 +375,26 @@ class SiteManagerDialog(StyledDialog):
                 border: 1px solid rgba(255,255,255,0.14);
                 border-radius: 8px;
                 background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
-                    stop:0 rgba(44,50,50,235),
-                    stop:0.36 rgba(34,40,40,238),
-                    stop:0.72 rgba(24,30,29,238),
-                    stop:1 rgba(26,49,36,235));
+                    stop:0 rgba(46,34,33,235),
+                    stop:0.36 rgba(36,27,26,238),
+                    stop:0.72 rgba(24,18,17,238),
+                    stop:1 rgba(46,18,16,235));
                 padding: 3px 6px;
                 text-align: center;
                 font-size: 12px;
             }
             QToolButton:hover {
-                border-color: rgba(45,180,95,0.72);
+                border-color: rgba(255,32,32,0.72);
                 background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
-                    stop:0 rgba(54,64,61,240),
-                    stop:0.38 rgba(40,49,46,240),
-                    stop:0.74 rgba(29,39,35,240),
-                    stop:1 rgba(33,79,51,238));
+                    stop:0 rgba(52,40,38,240),
+                    stop:0.38 rgba(40,30,28,240),
+                    stop:0.74 rgba(30,22,21,240),
+                    stop:1 rgba(64,20,18,238));
             }
             QToolButton:pressed {
                 background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
-                    stop:0 rgba(28,35,33,245),
-                    stop:1 rgba(38,96,58,242));
+                    stop:0 rgba(26,20,19,245),
+                    stop:1 rgba(80,24,22,242));
             }
         """
 
@@ -419,7 +419,7 @@ class SiteManagerDialog(StyledDialog):
         )
         self.import_add_btn.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
         self.import_add_btn.setText("Добавить\nсписок" if self.lang == "ru" else "Add\nlist")
-        self.import_add_btn.setIcon(self._build_folder_action_icon("#2db45f", True))
+        self.import_add_btn.setIcon(self._build_folder_action_icon("#ff2020", True))
         self.import_add_btn.setIconSize(QSize(24, 24))
         self.import_add_btn.setFixedHeight(68)
         self.import_add_btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
@@ -435,7 +435,7 @@ class SiteManagerDialog(StyledDialog):
         )
         self.import_exclude_btn.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
         self.import_exclude_btn.setText("Исключить\nсписок" if self.lang == "ru" else "Exclude\nlist")
-        self.import_exclude_btn.setIcon(self._build_folder_action_icon("#d46060", False))
+        self.import_exclude_btn.setIcon(self._build_folder_action_icon("#d94b4b", False))
         self.import_exclude_btn.setIconSize(QSize(24, 24))
         self.import_exclude_btn.setFixedHeight(68)
         self.import_exclude_btn.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
@@ -466,7 +466,7 @@ class SiteManagerDialog(StyledDialog):
         self.add_btn.setAutoRaise(False)
         self.add_btn.setFixedSize(34, 34)
         self.add_btn.setToolTip("Добавить сайт" if self.lang == "ru" else "Add site")
-        self.add_btn.setIcon(self._build_circle_action_icon("#2db45f", True, 22))
+        self.add_btn.setIcon(self._build_circle_action_icon("#ff2020", True, 22))
         self.add_btn.setIconSize(QSize(22, 22))
         self.add_btn.clicked.connect(self.add_site)
         self._init_add_button_attention()
@@ -488,7 +488,7 @@ class SiteManagerDialog(StyledDialog):
                 background: rgba(255,255,255,0.02);
             }
             QLineEdit:focus {
-                border: 1px solid rgba(45,180,95,0.70);
+                border: 1px solid rgba(255,32,32,0.70);
             }
         """)
         self.search_input.textChanged.connect(self.filter_list)
@@ -564,7 +564,7 @@ class SiteManagerDialog(StyledDialog):
                 padding: 6px 30px 6px 8px;
                 border-radius: 6px;
             }
-            QListWidget::item:selected { background: rgba(45,180,95,0.16); }
+            QListWidget::item:selected { background: rgba(255,32,32,0.16); }
             QListWidget::item:hover { background: rgba(120,120,120,0.08); }
         """)
         self.sites_list.itemChanged.connect(self.update_delete_buttons)
@@ -789,7 +789,7 @@ class SiteManagerDialog(StyledDialog):
 
     def _add_button_attention_color(self) -> tuple[int, int, int]:
         action = self._current_action_kind() or "add"
-        return (212, 96, 96) if action == "exclude" else (45, 180, 95)
+        return (212, 96, 96) if action == "exclude" else (255, 32, 32)
 
     def _apply_add_button_style(self, attention_alpha: int = 0) -> None:
         if not hasattr(self, "add_btn"):
@@ -876,7 +876,7 @@ class SiteManagerDialog(StyledDialog):
             )
 
         self.add_btn.setToolTip(add_btn_tip)
-        self.add_btn.setIcon(self._build_circle_action_icon("#d46060" if action == "exclude" else "#2db45f", action != "exclude", 22))
+        self.add_btn.setIcon(self._build_circle_action_icon("#d94b4b" if action == "exclude" else "#ff2020", action != "exclude", 22))
         self._apply_add_button_style()
 
     def _selected_file_path(self) -> str:
@@ -1415,7 +1415,7 @@ class GameModeSettingsDialog(StyledDialog):
         self.setModal(False)
         self.setStyleSheet(_app_dialog_stylesheet() + """
             QLabel {
-                color: #f1f1f1;
+                color: #efedea;
             }
             QPushButton {
                 min-height: 30px;
@@ -1423,23 +1423,23 @@ class GameModeSettingsDialog(StyledDialog):
                 border: 1px solid rgba(255,255,255,0.14);
                 border-radius: 8px;
                 background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
-                    stop:0 rgba(54,64,61,240),
-                    stop:0.52 rgba(28,35,33,240),
-                    stop:1 rgba(33,79,51,238));
-                color: #f6fff8;
+                    stop:0 rgba(52,40,38,240),
+                    stop:0.52 rgba(26,20,19,240),
+                    stop:1 rgba(64,20,18,238));
+                color: #f0edea;
                 font-weight: 600;
             }
             QPushButton:hover {
-                border-color: rgba(45,180,95,0.72);
+                border-color: rgba(255,32,32,0.72);
                 background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
-                    stop:0 rgba(62,74,70,242),
+                    stop:0 rgba(58,44,42,242),
                     stop:0.52 rgba(34,44,40,242),
-                    stop:1 rgba(42,104,63,240));
+                    stop:1 rgba(143,18,18,240));
             }
             QPushButton:pressed {
                 background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
-                    stop:0 rgba(28,35,33,245),
-                    stop:1 rgba(38,96,58,242));
+                    stop:0 rgba(26,20,19,245),
+                    stop:1 rgba(80,24,22,242));
             }
         """)
 
@@ -1497,12 +1497,12 @@ class GameModeSettingsDialog(StyledDialog):
         self.help_hint_lbl.setMouseTracking(True)
         self.help_hint_lbl.setStyleSheet("""
             QLabel {
-                color: #8ee6ad;
+                color: #ff8a7a;
                 font-weight: 600;
                 padding: 4px 0;
                 text-decoration: underline;
             }
-            QLabel:hover { color: #b7f6c9; }
+            QLabel:hover { color: #ffd4cc; }
         """)
         self.help_hint_lbl.installEventFilter(self)
         bottom_row.addWidget(self.help_hint_lbl, 0, Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
@@ -1558,11 +1558,11 @@ class GameModeSettingsDialog(StyledDialog):
         popup.setStyleSheet("""
             QFrame#gameModeHelpPopup {
                 background: #242424;
-                border: 1px solid rgba(142, 230, 173, 0.58);
+                border: 1px solid rgba(255, 170, 160, 0.58);
                 border-radius: 10px;
             }
             QFrame#gameModeHelpPopup QLabel {
-                color: #f3f3f3;
+                color: #f0edea;
             }
         """)
 

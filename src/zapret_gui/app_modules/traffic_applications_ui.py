@@ -30,14 +30,14 @@ class TrafficApplicationFileDelegate(QStyledItemDelegate):
         if checkable:
             indicator = QRectF(option.rect.left() + 6, option.rect.center().y() - 8.5, 17, 17)
             checked = item_option.checkState == Qt.CheckState.Checked
-            painter.setPen(QPen(QColor("#58ab78" if checked else "#5f7267"), 1.1))
-            painter.setBrush(QColor("#24583c" if checked else "#111716"))
+            painter.setPen(QPen(QColor("#6a5f5a" if checked else "#5f524d"), 1.1))
+            painter.setBrush(QColor("#b31717" if checked else "#111716"))
             painter.drawRoundedRect(indicator, 3.5, 3.5)
             if checked:
                 tick = QPainterPath(QPointF(indicator.left() + 4.0, indicator.top() + 8.5))
                 tick.lineTo(indicator.left() + 7.2, indicator.top() + 11.7)
                 tick.lineTo(indicator.left() + 13.0, indicator.top() + 5.5)
-                painter.setPen(QPen(QColor("#eefaf1"), 1.9, Qt.PenStyle.SolidLine,
+                painter.setPen(QPen(QColor("#f2efec"), 1.9, Qt.PenStyle.SolidLine,
                                     Qt.PenCapStyle.RoundCap, Qt.PenJoinStyle.RoundJoin))
                 painter.setBrush(Qt.BrushStyle.NoBrush)
                 painter.drawPath(tick)
@@ -47,7 +47,7 @@ class TrafficApplicationFileDelegate(QStyledItemDelegate):
                          str(index.data(int(Qt.ItemDataRole.UserRole) + 2) or ""))
         if index.data(Qt.ItemDataRole.UserRole):
             copied = bool(index.data(int(Qt.ItemDataRole.UserRole) + 3))
-            painter.setPen(QColor("#8ee6ad"))
+            painter.setPen(QColor("#ff8a7a"))
             label = ("Скопировано" if copied else "Расположение") if self.parent().lang == "ru" else (
                 "Copied" if copied else "Location")
             painter.drawText(location, Qt.AlignmentFlag.AlignCenter, label)
@@ -180,11 +180,11 @@ class TrafficApplicationsDialog(StyledDialog):
                 border: none; background: transparent;
             }
             QTabWidget#trafficApplicationTabs QTabBar {
-                background: #111716; border: 1px solid #2a3831;
+                background: #111716; border: 1px solid #281e1c;
                 border-radius: 10px; padding: 3px;
             }
             QTabWidget#trafficApplicationTabs QTabBar::tab {
-                background: transparent; color: #aebbb3; border: none;
+                background: transparent; color: #aa9f98; border: none;
                 border-radius: 7px; padding: 7px 16px; min-width: 76px;
                 margin: 0 2px 0 0;
             }
@@ -192,7 +192,7 @@ class TrafficApplicationsDialog(StyledDialog):
                 color: #f2f8f4; background: rgba(93, 135, 108, 42);
             }
             QTabWidget#trafficApplicationTabs QTabBar::tab:selected {
-                color: #f5fff8; background: #286345; font-weight: 650;
+                color: #f0edea; background: #c21a1a; font-weight: 650;
             }
             QTabWidget#trafficApplicationTabs QListWidget {
                 border: none; border-radius: 9px; background: #292b2a;
@@ -202,7 +202,7 @@ class TrafficApplicationsDialog(StyledDialog):
                 border-radius: 6px; padding: 2px 4px;
             }
             QTabWidget#trafficApplicationTabs QListWidget::item:hover {
-                background: rgba(80, 135, 100, 45);
+                background: rgba(106, 95, 90, 45);
             }
         """)
         for kind, label in (("installed", "Список"), ("processes", "Процессы"), ("file", "Из файла")):

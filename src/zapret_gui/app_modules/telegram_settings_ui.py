@@ -12,12 +12,12 @@ class TelegramModeSettingsDialog(StyledDialog):
         self.setStyleSheet(_app_dialog_stylesheet() + """
             QScrollArea, QWidget#TelegramSettingsForm { background: transparent; border: none; }
             QGroupBox {
-                color: #f2f2f2; border: 1px solid #343d39; border-radius: 9px;
+                color: #f0edea; border: 1px solid #343d39; border-radius: 9px;
                 margin-top: 12px; padding: 10px 8px 6px;
             }
             QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: 0 4px; }
             QLineEdit, QPlainTextEdit, QSpinBox, QDoubleSpinBox {
-                background: #202523; color: #f1f1f1; border: 1px solid #49534d;
+                background: #202523; color: #efedea; border: 1px solid #473a36;
                 border-radius: 6px; padding: 4px 6px; min-height: 20px;
             }
             QCheckBox:disabled, QLineEdit:disabled { color: #9a9a9a; }
@@ -150,7 +150,7 @@ class TelegramModeSettingsDialog(StyledDialog):
     def _hint(self, form, ru, en):
         label = QLabel(self._text(ru, en))
         label.setWordWrap(True)
-        label.setStyleSheet("color: #b8c4bd;")
+        label.setStyleSheet("color: #b5aca4;")
         form.addRow(label)
 
     @staticmethod
@@ -195,7 +195,7 @@ class TelegramModeSettingsDialog(StyledDialog):
         )
 
     def _set_status(self, message, *, error=False):
-        self.status.setStyleSheet("color: #ffad9e;" if error else "color: #a3e8b4;")
+        self.status.setStyleSheet("color: #ffad9e;" if error else "color: #ffc4ba;")
         self.status.setText(message)
         self.status.setVisible(bool(message))
 

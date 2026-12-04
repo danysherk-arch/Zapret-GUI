@@ -14,6 +14,16 @@
 >
 > #### У меня нет youtube каналов, я не заливаю ZapretGUI на форумы или файлообменники. Программа распространяется **только на [GitHub](https://github.com/medvedeff-true/Zapret-GUI/releases)**. Не качайте ZapretGUI с других сайтов, это могут быть вирусные сборки.
 
+## 🩸 Тема fckntears
+
+Этот форк добавляет фирменную тёмную тему **fckntears** — кассетный хоррор:
+грязный чёрный `#0a0a0a`, кровь `#FF2020`, тёплая бумага `#F0EDEA`, тихие
+скан-линии на фоне. Без жёлто-зелёной мишуры — функционал не тронут.
+
+- **автор темы:** [Даня / fckntears](https://fuckintears.ru)
+- **оригинальный GUI:** [medvedeff-true/Zapret-GUI](https://github.com/medvedeff-true/Zapret-GUI)
+- **движок:** [Zapret (bol-van)](https://github.com/bol-van/zapret) + [Flowseal core](https://github.com/Flowseal/zapret-discord-youtube)
+
 <img width="1390" height="697" alt="promo0" src="https://github.com/user-attachments/assets/1d7111aa-963b-4c02-b6df-28498bd8962d" />
 
 <div align="center">

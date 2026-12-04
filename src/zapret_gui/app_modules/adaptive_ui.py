@@ -311,13 +311,13 @@ class AdaptiveSearchVisual(QWidget):
         left = 1.0
         right = max(left + 1.0, self.width() - 1.0)
         field = QRectF(left, 23.0, right - left, max(16.0, ground_y - 12.0))
-        painter.setPen(QPen(QColor(108, 215, 148, 42), 1.0))
+        painter.setPen(QPen(QColor(255, 86, 86, 42), 1.0))
         painter.setBrush(QColor(10, 23, 15, 94))
         painter.drawRoundedRect(field, 12.0, 12.0)
 
-        painter.setPen(QPen(QColor(139, 198, 158, 150), 1.25, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
+        painter.setPen(QPen(QColor(106, 95, 90, 150), 1.25, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
         painter.drawLine(QPointF(left + 8.0, ground_y), QPointF(right - 8.0, ground_y))
-        painter.setPen(QPen(QColor(98, 216, 145, 42), 1.0, Qt.PenStyle.DashLine))
+        painter.setPen(QPen(QColor(255, 80, 80, 42), 1.0, Qt.PenStyle.DashLine))
         painter.drawLine(QPointF(left + 8.0, ground_y + 6.0), QPointF(right - 8.0, ground_y + 6.0))
 
         for obstacle in self._game_obstacles:
@@ -366,9 +366,9 @@ class AdaptiveSearchVisual(QWidget):
 
         painter.setBrush(Qt.BrushStyle.NoBrush)
         if self._progress > 0.0:
-            painter.setPen(QPen(QColor(98, 216, 145, int(36 + 32 * pulse_wave)), self._RING_WIDTH + 3.4, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
+            painter.setPen(QPen(QColor(255, 80, 80, int(36 + 32 * pulse_wave)), self._RING_WIDTH + 3.4, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
             painter.drawArc(ring_rect, 90 * 16, int(-360.0 * self._progress * 16))
-            painter.setPen(QPen(QColor("#46c976"), self._RING_WIDTH, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
+            painter.setPen(QPen(QColor("#ff4d4d"), self._RING_WIDTH, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
             painter.drawArc(ring_rect, 90 * 16, int(-360.0 * self._progress * 16))
 
         core_rect = QRectF(center.x() - core_x, center.y() - core_y, core_x * 2.0, core_y * 2.0)
@@ -385,7 +385,7 @@ class AdaptiveSearchVisual(QWidget):
             painter.drawPixmap(core_rect.toRect(), self._logo_pixmap, self._logo_pixmap.rect())
             painter.restore()
         painter.setBrush(Qt.BrushStyle.NoBrush)
-        painter.setPen(QPen(QColor(98, 216, 145, 205), 1.2))
+        painter.setPen(QPen(QColor(255, 80, 80, 205), 1.2))
         painter.drawEllipse(core_rect)
 
     def focusInEvent(self, event) -> None:
@@ -431,7 +431,7 @@ class AdaptiveSearchVisual(QWidget):
                 key_width,
                 key_height,
             )
-            painter.setPen(QPen(QColor(98, 216, 145, hint_alpha), 1.0))
+            painter.setPen(QPen(QColor(255, 80, 80, hint_alpha), 1.0))
             painter.setBrush(QColor(24, 52, 37, 210))
             painter.drawRoundedRect(hint_rect, 5.0, 5.0)
             hint_font = painter.font()
@@ -459,20 +459,20 @@ class AdaptiveResultCard(QFrame):
         self.setAccessibleName("Adaptive strategy result")
         self.setStyleSheet("""
             QFrame#adaptiveResultCard {
-                background: rgba(45,180,95,20);
-                border: 1px solid rgba(88,220,138,90);
+                background: rgba(255,32,32,20);
+                border: 1px solid rgba(255,90,90,90);
                 border-radius: 12px;
             }
             QFrame#adaptiveResultCard:hover, QFrame#adaptiveResultCard:focus {
-                background: rgba(45,180,95,31);
-                border-color: rgba(88,220,138,180);
+                background: rgba(255,32,32,31);
+                border-color: rgba(255,90,90,180);
             }
         """)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(15, 9, 15, 9)
         layout.setSpacing(3)
         self.name_label = QLabel("")
-        self.name_label.setStyleSheet("border:none; background:transparent; color:#eaf9ef; font-size:13px; font-weight:700;")
+        self.name_label.setStyleSheet("border:none; background:transparent; color:#f0edea; font-size:13px; font-weight:700;")
         self.path_label = QLabel("")
         self.path_label.setStyleSheet("border:none; background:transparent; color:rgba(205,219,210,180); font-size:10px;")
         layout.addWidget(self.name_label)
@@ -644,7 +644,7 @@ class AutoModeCardButton(QPushButton):
         rect = QRectF(self.rect()).adjusted(inset, inset, -inset, -inset)
         rect.translate(0.0, pressed - hover * 0.8)
 
-        accent = QColor("#62d891" if self.mode == "new" else "#2db45f")
+        accent = QColor("#ff5a5a" if self.mode == "new" else "#ff2020")
         top = self._mix(QColor(39, 43, 45, 246), QColor(48, 70, 59, 250), hover)
         bottom = self._mix(QColor(18, 21, 22, 248), QColor(19, 42, 30, 250), hover)
         gradient = QLinearGradient(rect.topLeft(), rect.bottomRight())
@@ -695,7 +695,7 @@ class AutoModeCardButton(QPushButton):
             icon_radius * 2,
             icon_radius * 2,
         ))
-        self._draw_mode_icon(painter, icon_center, QColor(151, 246, 187, 245))
+        self._draw_mode_icon(painter, icon_center, QColor(255, 196, 186, 245))
 
         title_rect = QRectF(rect.left() + 12, rect.top() + 98, rect.width() - 24, 28)
         painter.setPen(QColor(246, 250, 247, 252))
@@ -799,7 +799,7 @@ class AutoProgressDialog(StyledDialog):
 
         heading = QLabel("Выберите режим автоподбора" if self.lang == "ru" else "Choose an auto-selection mode")
         heading.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        heading.setStyleSheet("color:#f5f7f5; font-size:20px; font-weight:750;")
+        heading.setStyleSheet("color:#f0edea; font-size:20px; font-weight:750;")
         layout.addWidget(heading)
 
         subtitle = QLabel(
@@ -808,7 +808,7 @@ class AutoProgressDialog(StyledDialog):
             "Test ready-made profiles or build a personal strategy from scratch"
         )
         subtitle.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        subtitle.setStyleSheet("color:rgba(218,225,220,185); font-size:11px;")
+        subtitle.setStyleSheet("color:rgba(240,237,234,185); font-size:11px;")
         layout.addWidget(subtitle)
 
         cards = QHBoxLayout()
@@ -861,7 +861,7 @@ class AutoProgressDialog(StyledDialog):
 
         heading = QLabel("Перебор стандартных стратегий" if self.lang == "ru" else "Scanning standard strategies")
         heading.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        heading.setStyleSheet("color:#f5f7f5; font-size:19px; font-weight:750;")
+        heading.setStyleSheet("color:#f0edea; font-size:19px; font-weight:750;")
         layout.addWidget(heading)
 
         row = QHBoxLayout()
@@ -899,7 +899,7 @@ class AutoProgressDialog(StyledDialog):
             "Keep the application open until the scan finishes"
         )
         self.progress_hint.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.progress_hint.setStyleSheet("color:rgba(190,201,194,155); font-size:10px;")
+        self.progress_hint.setStyleSheet("color:rgba(200,192,186,155); font-size:10px;")
         layout.addWidget(self.progress_hint)
 
         btn_row = QHBoxLayout()
@@ -920,7 +920,7 @@ class AutoProgressDialog(StyledDialog):
 
         heading = QLabel("Создаём новую стратегию" if self.lang == "ru" else "Creating a new strategy")
         heading.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        heading.setStyleSheet("color:#f5f7f5; font-size:19px; font-weight:750;")
+        heading.setStyleSheet("color:#f0edea; font-size:19px; font-weight:750;")
         layout.addWidget(heading)
 
         self.adaptive_visual = AdaptiveSearchVisual(page)
@@ -936,7 +936,7 @@ class AutoProgressDialog(StyledDialog):
         self.adaptive_phase_label.setStyleSheet("color:rgba(237,243,239,235); font-size:12px; font-weight:650;")
         self.adaptive_percent_label = QLabel("0%")
         self.adaptive_percent_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-        self.adaptive_percent_label.setStyleSheet("color:#9af0ba; font-size:12px; font-weight:700;")
+        self.adaptive_percent_label.setStyleSheet("color:#ff7a70; font-size:12px; font-weight:700;")
         phase_row.addWidget(self.adaptive_phase_label, 1)
         phase_row.addWidget(self.adaptive_percent_label)
         layout.addLayout(phase_row)
@@ -954,7 +954,7 @@ class AutoProgressDialog(StyledDialog):
             }
             QProgressBar::chunk {
                 border-radius: 5px;
-                background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #259f52,stop:1 #62d891);
+                background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #c21a1a,stop:1 #ff5a5a);
             }
         """)
         layout.addWidget(self.adaptive_progress_bar)
@@ -967,7 +967,7 @@ class AutoProgressDialog(StyledDialog):
 
         details_row = QHBoxLayout()
         self.adaptive_stage_label = QLabel("")
-        self.adaptive_stage_label.setStyleSheet("color:rgba(190,201,194,175); font-size:10px;")
+        self.adaptive_stage_label.setStyleSheet("color:rgba(200,192,186,175); font-size:10px;")
         self.adaptive_stage_label.hide()
         self.adaptive_eta_label = QLabel("")
         self.adaptive_eta_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
@@ -982,7 +982,7 @@ class AutoProgressDialog(StyledDialog):
             "Keep the application open until auto-selection finishes"
         )
         self.adaptive_hint_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.adaptive_hint_label.setStyleSheet("color:rgba(190,201,194,145); font-size:10px;")
+        self.adaptive_hint_label.setStyleSheet("color:rgba(200,192,186,145); font-size:10px;")
         layout.addWidget(self.adaptive_hint_label)
 
         cancel_row = QHBoxLayout()
@@ -1007,8 +1007,8 @@ class AutoProgressDialog(StyledDialog):
         icon.setFixedSize(64, 64)
         icon.setStyleSheet("""
             QLabel {
-                color:#a5f2c1; background:rgba(45,180,95,32);
-                border:1px solid rgba(88,220,138,145); border-radius:32px;
+                color:#ffb0a4; background:rgba(255,32,32,32);
+                border:1px solid rgba(255,90,90,145); border-radius:32px;
                 font-size:29px; font-weight:800;
             }
         """)
@@ -1020,7 +1020,7 @@ class AutoProgressDialog(StyledDialog):
 
         heading = QLabel("Стратегия найдена" if self.lang == "ru" else "Strategy found")
         heading.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        heading.setStyleSheet("color:#f5f7f5; font-size:20px; font-weight:750;")
+        heading.setStyleSheet("color:#f0edea; font-size:20px; font-weight:750;")
         layout.addWidget(heading)
         description = QLabel(
             "Проверки завершены. Осталось сохранить новый профиль."
@@ -1028,7 +1028,7 @@ class AutoProgressDialog(StyledDialog):
             "Validation is complete. Save the new profile."
         )
         description.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        description.setStyleSheet("color:rgba(218,225,220,195); font-size:11px;")
+        description.setStyleSheet("color:rgba(240,237,234,195); font-size:11px;")
         layout.addWidget(description)
 
         name_label = QLabel("Название стратегии" if self.lang == "ru" else "Strategy name")
@@ -1087,13 +1087,13 @@ class AutoProgressDialog(StyledDialog):
 
         self.adaptive_result_heading = QLabel("")
         self.adaptive_result_heading.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.adaptive_result_heading.setStyleSheet("color:#f5f7f5; font-size:20px; font-weight:750;")
+        self.adaptive_result_heading.setStyleSheet("color:#f0edea; font-size:20px; font-weight:750;")
         self.adaptive_result_heading.installEventFilter(self)
         layout.addWidget(self.adaptive_result_heading)
         self.adaptive_result_body = QLabel("")
         self.adaptive_result_body.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.adaptive_result_body.setWordWrap(True)
-        self.adaptive_result_body.setStyleSheet("color:rgba(218,225,220,205); font-size:11px;")
+        self.adaptive_result_body.setStyleSheet("color:rgba(240,237,234,205); font-size:11px;")
         self.adaptive_result_body.installEventFilter(self)
         layout.addWidget(self.adaptive_result_body)
 
@@ -1156,9 +1156,9 @@ class AutoProgressDialog(StyledDialog):
         self.notice_icon.setFixedSize(82, 82)
         self.notice_icon.setStyleSheet("""
             QLabel {
-                color: #9af0ba;
-                background: rgba(45,180,95,35);
-                border: 1px solid rgba(88,220,138,150);
+                color: #ff7a70;
+                background: rgba(255,32,32,35);
+                border: 1px solid rgba(255,90,90,150);
                 border-radius: 41px;
                 font-size: 25px;
                 font-weight: 800;
@@ -1172,13 +1172,13 @@ class AutoProgressDialog(StyledDialog):
 
         self.notice_heading = QLabel("")
         self.notice_heading.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.notice_heading.setStyleSheet("color:#f5f7f5; font-size:20px; font-weight:750;")
+        self.notice_heading.setStyleSheet("color:#f0edea; font-size:20px; font-weight:750;")
         layout.addWidget(self.notice_heading)
 
         self.notice_body = QLabel("")
         self.notice_body.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.notice_body.setWordWrap(True)
-        self.notice_body.setStyleSheet("color:rgba(218,225,220,205); font-size:12px; line-height:1.35;")
+        self.notice_body.setStyleSheet("color:rgba(240,237,234,205); font-size:12px; line-height:1.35;")
         layout.addWidget(self.notice_body)
         layout.addStretch()
 
@@ -1200,7 +1200,7 @@ class AutoProgressDialog(StyledDialog):
 
         self.results_heading = QLabel("Результаты перебора" if self.lang == "ru" else "Strategy scan results")
         self.results_heading.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.results_heading.setStyleSheet("color:#f5f7f5; font-size:19px; font-weight:750;")
+        self.results_heading.setStyleSheet("color:#f0edea; font-size:19px; font-weight:750;")
         layout.addWidget(self.results_heading)
 
         self.results_browser = QTextBrowser(page)
@@ -1209,10 +1209,10 @@ class AutoProgressDialog(StyledDialog):
             QTextBrowser {
                 color: #edf2ee;
                 background: rgba(10,13,12,125);
-                border: 1px solid rgba(91,224,142,75);
+                border: 1px solid rgba(255,90,90,75);
                 border-radius: 12px;
                 padding: 10px;
-                selection-background-color: rgba(45,180,95,150);
+                selection-background-color: rgba(255,32,32,150);
             }
         """)
         layout.addWidget(self.results_browser, 1)
@@ -1534,9 +1534,9 @@ class AutoProgressDialog(StyledDialog):
             self.adaptive_name_preview.setText(f"{prefix}  {filename}")
             self.adaptive_name_error.setText("")
             self.adaptive_name_edit.setStyleSheet(
-                "QLineEdit { color:#f5f7f5; background:rgba(255,255,255,7); "
-                "border:1px solid rgba(98,216,145,105); border-radius:9px; padding:0 11px; } "
-                "QLineEdit:focus { border-color:rgba(98,216,145,210); background:rgba(255,255,255,10); }"
+                "QLineEdit { color:#f0edea; background:rgba(255,255,255,7); "
+                "border:1px solid rgba(255,80,80,105); border-radius:9px; padding:0 11px; } "
+                "QLineEdit:focus { border-color:rgba(255,80,80,210); background:rgba(255,255,255,10); }"
             )
         else:
             self.adaptive_name_preview.setText("")
@@ -1573,8 +1573,8 @@ class AutoProgressDialog(StyledDialog):
         self.adaptive_result_icon.setText("✓")
         self.adaptive_result_icon.setStyleSheet("""
             QLabel {
-                color:#a5f2c1; background:rgba(45,180,95,32);
-                border:1px solid rgba(88,220,138,145); border-radius:36px;
+                color:#ffb0a4; background:rgba(255,32,32,32);
+                border:1px solid rgba(255,90,90,145); border-radius:36px;
                 font-size:31px; font-weight:800;
             }
         """)

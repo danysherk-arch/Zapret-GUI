@@ -80,7 +80,7 @@ class SettingsDialog(StyledDialog):
         self.autostart_card = QFrame(self)
         self.autostart_card.setObjectName("autostartCard")
         self.autostart_card.setStyleSheet("""
-            QFrame#autostartCard { background: #171e1d; border: 1px solid #35423c; border-radius: 12px; }
+            QFrame#autostartCard { background: #171e1d; border: 1px solid #332826; border-radius: 12px; }
         """)
         auto_layout = QVBoxLayout(self.autostart_card)
         auto_layout.setContentsMargins(12, 10, 12, 12)
@@ -102,7 +102,7 @@ class SettingsDialog(StyledDialog):
         profile_compact.setContentsMargins(0, 0, 0, 0)
         profile_compact.setSpacing(2)
         self.profile_compact_label = QLabel()
-        self.profile_compact_label.setStyleSheet("font-size: 11px; color: #a8b8ae;")
+        self.profile_compact_label.setStyleSheet("font-size: 11px; color: #a89e96;")
         profile_compact.addWidget(self.profile_compact_label)
         self.profile_cb = StableComboBox()
         self.profile_cb.highlight_selection = True
@@ -133,8 +133,8 @@ class SettingsDialog(StyledDialog):
         self.traffic_card.setObjectName("trafficCard")
         self.traffic_card.setStyleSheet("""
             QFrame#trafficCard {
-                border: 1px solid #28754c; border-radius: 13px;
-                background: qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #192320,stop:1 #111817);
+                border: 1px solid #8f1212; border-radius: 13px;
+                background: qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #141010,stop:1 #111817);
             }
         """)
         traffic_layout = QVBoxLayout(self.traffic_card)
@@ -149,7 +149,7 @@ class SettingsDialog(StyledDialog):
         icon_pixmap.fill(Qt.GlobalColor.transparent)
         icon_painter = QPainter(icon_pixmap)
         icon_painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        _draw_traffic_mode_icon(icon_painter, QPointF(24, 24), 3, QColor("#58da93"), 36)
+        _draw_traffic_mode_icon(icon_painter, QPointF(24, 24), 3, QColor("#ff8a7a"), 36)
         icon_painter.end()
         icon_label.setPixmap(icon_pixmap)
         icon_label.setScaledContents(True)
@@ -247,11 +247,11 @@ class SettingsDialog(StyledDialog):
         self.traffic_app_manage_btn = QPushButton()
         self.traffic_app_manage_btn.setFixedSize(124, 34)
         self.traffic_app_manage_btn.setStyleSheet("""
-            QPushButton { background: #202b27; border: 1px solid #43594d; border-radius: 9px;
+            QPushButton { background: #1c1414; border: 1px solid #4a3531; border-radius: 9px;
                           color: #e5eee9; padding: 0; font-size: 12px;
                           min-height: 32px; max-height: 32px; min-width: 122px; max-width: 122px; }
-            QPushButton:hover { border-color: #43c77e; background: #293b30; }
-            QPushButton:pressed { background: #164c2e; }
+            QPushButton:hover { border-color: #ff4d4d; background: #2a1e1c; }
+            QPushButton:pressed { background: #8f1212; }
         """)
         self.traffic_app_manage_btn.clicked.connect(self.open_traffic_applications)
         self.traffic_app_row.addWidget(self.traffic_app_manage_btn)
@@ -262,19 +262,19 @@ class SettingsDialog(StyledDialog):
         self.svc_btn.setFixedHeight(28)
         self.svc_btn.setStyleSheet("""
             QPushButton {
-                border: 1px solid #2db45f;
+                border: 1px solid #ff2020;
                 border-radius: 8px;
                 background: transparent;
-                color: #f3f3f3;
+                color: #f0edea;
                 font-weight: 600;
                 padding: 0 10px;
                 min-height: 26px;
             }
             QPushButton:hover {
-                background: rgba(45,180,95,0.10);
+                background: rgba(255,32,32,0.10);
             }
             QPushButton:pressed {
-                background: rgba(45,180,95,0.18);
+                background: rgba(255,32,32,0.18);
             }
         """)
         self.svc_btn.clicked.connect(self.on_service_mode)
@@ -298,9 +298,9 @@ class SettingsDialog(StyledDialog):
         self.update_btn = QPushButton()
         self.update_btn.setFixedHeight(28)
         self.update_btn.setStyleSheet("""
-            QPushButton { border: 1px solid #46514c; border-radius: 8px;
-                          background: #242e2b; padding: 0 10px; min-height: 26px; }
-            QPushButton:hover { background: #303e36; border-color: #688873; }
+            QPushButton { border: 1px solid #453834; border-radius: 8px;
+                          background: #241a18; padding: 0 10px; min-height: 26px; }
+            QPushButton:hover { background: #2e2320; border-color: #6e514c; }
         """)
         self.update_btn.clicked.connect(self.check_updates)
         layout.addWidget(self.update_btn)
@@ -417,7 +417,7 @@ class SettingsDialog(StyledDialog):
     def _paint_traffic_notice(self) -> None:
         for mode, label, normal in (
             (TRAFFIC_MODE_LISTS, self.traffic_list_hint, "#bebebe"),
-            (TRAFFIC_MODE_APPLICATIONS, self.traffic_app_empty_label, "#91a399"),
+            (TRAFFIC_MODE_APPLICATIONS, self.traffic_app_empty_label, "#948a84"),
         ):
             color = "#ffd45d" if self._traffic_notice_mode == mode and self._traffic_notice_bright else normal
             label.setStyleSheet(f"color: {color}; font-size: 11px;")
@@ -470,10 +470,10 @@ class SettingsDialog(StyledDialog):
             more = QPushButton(f"+{selected - visible}")
             more.setFixedSize(30, 30)
             more.setStyleSheet("""
-                QPushButton { border: 1px solid #48574e; border-radius: 8px; background: #242d29;
-                              font-size: 13px; padding: 0; color: #e4eee8;
+                QPushButton { border: 1px solid #463833; border-radius: 8px; background: #242d29;
+                              font-size: 13px; padding: 0; color: #ece7e2;
                               min-height: 28px; max-height: 28px; min-width: 28px; max-width: 28px; }
-                QPushButton:hover { border-color: #45c57b; background: #304537; }
+                QPushButton:hover { border-color: #ff4d4d; background: #2f211e; }
             """)
             more.setToolTip("Дополнительные выбранные приложения")
             more.clicked.connect(self.open_traffic_applications)
@@ -642,7 +642,8 @@ class SettingsDialog(StyledDialog):
             f'{self.t("About:")} '
             '<a href="https://github.com/bol-van" style="color:#3399ff;">Zapret</a> & '
             '<a href="https://github.com/medvedeff-true" style="color:#3399ff;">Medvedeff</a> & '
-            '<a href="https://github.com/Flowseal" style="color:#3399ff;">Flowseal</a>'
+            '<a href="https://github.com/Flowseal" style="color:#3399ff;">Flowseal</a> & '
+            '<a href="https://fuckintears.ru" style="color:#ff2020;">тема: fckntears (Даня)</a>'
         )
 
         core_ver = str(self.settings.value(FLOWSEAL_VER_KEY, FLOWSEAL_DEFAULT_VER)).strip()

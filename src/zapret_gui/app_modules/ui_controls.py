@@ -64,8 +64,8 @@ class AnimatedPowerToggleButton(QPushButton):
         self._anim_icon_group.finished.connect(self._reset_icon_transform)
 
         self._blink_on = False
-        self._blink_color = QColor("#2db45f")
-        self._idle_border = QColor(45, 180, 95, 90)
+        self._blink_color = QColor("#ff2020")
+        self._idle_border = QColor(255, 32, 32, 90)
 
         self.toggled.connect(self._on_toggled)
 
@@ -213,7 +213,7 @@ class AnimatedPowerToggleButton(QPushButton):
         outer = self.rect().adjusted(self._base_pad, self._base_pad, -self._base_pad, -self._base_pad)
 
         off_col = QColor(220, 50, 50)
-        on_col = QColor(45, 180, 95)
+        on_col = QColor(255, 32, 32)
 
         t = self._progress
         base_col = self._lerp_color(off_col, on_col, t)
@@ -299,7 +299,7 @@ class ToggleSwitch(QCheckBox):
         radius = r.height() / 2
 
         if self.isChecked():
-            bg = QColor("#2db45f")
+            bg = QColor("#ff2020")
             knob_x = r.right() - r.height() + 1
         else:
             bg = QColor(110, 110, 110)
@@ -319,7 +319,7 @@ class ToggleSwitch(QCheckBox):
 class HoverHelpPopup(QObject):
     """Interactive help styled like the game-mode help, without stealing focus."""
 
-    def __init__(self, anchor, text="", accent="#8ee6ad", keep_on_popup=True):
+    def __init__(self, anchor, text="", accent="#ff8a7a", keep_on_popup=True):
         super().__init__(anchor)
         self.anchor = anchor
         self.keep_on_popup = keep_on_popup
@@ -330,7 +330,7 @@ class HoverHelpPopup(QObject):
         self.popup.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, not keep_on_popup)
         self.popup.setStyleSheet(
             f"QFrame#hoverHelpPopup {{ background:#242424; border:1px solid {accent}; border-radius:10px; }}"
-            "QLabel { color:#f3f3f3; background:transparent; border:none; font-size:12px; }"
+            "QLabel { color:#f0edea; background:transparent; border:none; font-size:12px; }"
         )
         layout = QVBoxLayout(self.popup)
         layout.setContentsMargins(14, 12, 14, 12)
@@ -445,9 +445,9 @@ class ModernCheckBox(QCheckBox):
 
         if checked:
             fill = QLinearGradient(box.topLeft(), box.bottomRight())
-            fill.setColorAt(0.0, QColor("#39d879" if enabled else "#5c8f6d"))
-            fill.setColorAt(1.0, QColor("#238c4b" if enabled else "#476352"))
-            border = QColor(91, 232, 143, 230 if enabled else 120)
+            fill.setColorAt(0.0, QColor("#ff4d4d" if enabled else "#6a5f5a"))
+            fill.setColorAt(1.0, QColor("#b31717" if enabled else "#5a4440"))
+            border = QColor(255, 128, 120, 230 if enabled else 120)
         else:
             fill = QLinearGradient(box.topLeft(), box.bottomRight())
             fill.setColorAt(0.0, QColor(255, 255, 255, 22 if enabled else 10))
@@ -455,7 +455,7 @@ class ModernCheckBox(QCheckBox):
             border = QColor(255, 255, 255, 74 if enabled else 32)
 
         if hover and enabled and not checked:
-            border = QColor(45, 180, 95, 150)
+            border = QColor(255, 32, 32, 150)
 
         p.setPen(QPen(border, 1.2))
         p.setBrush(QBrush(fill))
@@ -492,8 +492,8 @@ class StableComboPopupView(QListView):
         self.verticalScrollBar().valueChanged.connect(lambda _=0: self.viewport().update())
 
         pal = self.palette()
-        pal.setColor(QPalette.ColorRole.Base, QColor("#171717"))
-        pal.setColor(QPalette.ColorRole.Window, QColor("#171717"))
+        pal.setColor(QPalette.ColorRole.Base, QColor("#0a0a0a"))
+        pal.setColor(QPalette.ColorRole.Window, QColor("#0a0a0a"))
         self.setPalette(pal)
         self.viewport().setPalette(pal)
 
@@ -501,11 +501,11 @@ class StableComboPopupView(QListView):
             QListView {
                 border: 1px solid rgba(255,255,255,0.14);
                 border-radius: 8px;
-                background: #171717;
-                color: #f3f3f3;
+                background: #0a0a0a;
+                color: #f0edea;
                 padding: 4px;
                 outline: none;
-                selection-background-color: rgba(45,180,95,0.34);
+                selection-background-color: rgba(255,32,32,0.34);
                 selection-color: #ffffff;
             }
             QListView::item {
@@ -518,13 +518,13 @@ class StableComboPopupView(QListView):
                 background: rgba(255,255,255,0.075);
             }
             QListView::item:selected {
-                background: rgba(45,180,95,0.34);
+                background: rgba(255,32,32,0.34);
             }
         """)
 
     def paintEvent(self, event) -> None:
         painter = QPainter(self.viewport())
-        painter.fillRect(self.viewport().rect(), QColor("#171717"))
+        painter.fillRect(self.viewport().rect(), QColor("#0a0a0a"))
         painter.end()
         super().paintEvent(event)
 
@@ -628,7 +628,7 @@ class StableComboBox(QComboBox):
             popup = self.view().window()
             popup.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, False)
             popup.setAutoFillBackground(True)
-            popup.setStyleSheet("background: #171717;")
+            popup.setStyleSheet("background: #0a0a0a;")
             _update_rounded_window_mask(popup, 8.0)
         except Exception:
             pass
@@ -656,8 +656,8 @@ class StableComboBox(QComboBox):
             bg_grad.setColorAt(0.38, QColor("#1d2222"))
             bg_grad.setColorAt(0.74, QColor("#171a1b"))
             bg_grad.setColorAt(1.00, QColor(27, 54, 39, 180 if self._hovered else 150))
-        border = QColor("#2db45f" if active else ("#617069" if self._hovered else "#3b4642"))
-        text_color = QColor("#f4f4f4" if enabled else "#8f8f8f")
+        border = QColor("#ff2020" if active else ("#6a5f5a" if self._hovered else "#3a3330"))
+        text_color = QColor("#f0edea" if enabled else "#8a8580")
 
         p.setPen(QPen(border, 1.0))
         p.setBrush(QBrush(bg_grad))
@@ -678,7 +678,7 @@ class StableComboBox(QComboBox):
         p.save()
         p.translate(arrow_center)
         p.rotate(180.0 * self._arrow_progress)
-        arrow_pen = QPen(QColor("#ededed" if enabled else "#8f8f8f"), 1.8)
+        arrow_pen = QPen(QColor("#ededed" if enabled else "#8a8580"), 1.8)
         arrow_pen.setCapStyle(Qt.PenCapStyle.RoundCap)
         arrow_pen.setJoinStyle(Qt.PenJoinStyle.RoundJoin)
         p.setPen(arrow_pen)
@@ -809,8 +809,8 @@ class ProfileScopeSwitch(QWidget):
         segment_width = inner.width() / 2.0
         thumb = QRectF(inner.left() + segment_width * self._position, inner.top(), segment_width, inner.height())
         thumb_gradient = QLinearGradient(thumb.topLeft(), thumb.bottomRight())
-        thumb_gradient.setColorAt(0.0, QColor(43, 177, 93, 230))
-        thumb_gradient.setColorAt(1.0, QColor(25, 111, 61, 238))
+        thumb_gradient.setColorAt(0.0, QColor(255, 77, 77, 230))
+        thumb_gradient.setColorAt(1.0, QColor(143, 18, 18, 238))
         painter.setPen(Qt.PenStyle.NoPen)
         painter.setBrush(thumb_gradient)
         painter.drawRoundedRect(thumb, 9.5, 9.5)
@@ -905,13 +905,13 @@ class UserProfilePopupDelegate(QStyledItemDelegate):
         hovered = bool(option.state & QStyle.StateFlag.State_MouseOver)
 
         if kind == PROFILE_ROW_ADD:
-            fill = QColor(45, 180, 95, 52 if hovered else 34)
-            border = QColor(45, 180, 95, 152 if hovered else 102)
+            fill = QColor(255, 32, 32, 52 if hovered else 34)
+            border = QColor(255, 32, 32, 152 if hovered else 102)
             painter.setPen(QPen(border, 1.0))
             painter.setBrush(fill)
             painter.drawRoundedRect(rect, 6.0, 6.0)
-            self._draw_plus(painter, QPointF(rect.left() + 16.0, rect.center().y()), QColor("#65d991"))
-            painter.setPen(QColor("#dff8e7"))
+            self._draw_plus(painter, QPointF(rect.left() + 16.0, rect.center().y()), QColor("#ff8a7a"))
+            painter.setPen(QColor("#f5eae6"))
             painter.drawText(rect.adjusted(30.0, 0.0, -8.0, 0.0), Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft, "Добавить .bat")
             painter.restore()
             return
@@ -922,7 +922,7 @@ class UserProfilePopupDelegate(QStyledItemDelegate):
             painter.restore()
             return
 
-        background = QColor(45, 180, 95, 88) if selected else QColor(255, 255, 255, 15 if hovered else 0)
+        background = QColor(255, 32, 32, 88) if selected else QColor(255, 255, 255, 15 if hovered else 0)
         if background.alpha() > 0:
             painter.setPen(Qt.PenStyle.NoPen)
             painter.setBrush(background)
@@ -931,12 +931,12 @@ class UserProfilePopupDelegate(QStyledItemDelegate):
         text_rect = rect.adjusted(9.0, 0.0, -60.0, 0.0)
         profile_name = str(index.data(Qt.ItemDataRole.DisplayRole) or "")
         text = option.fontMetrics.elidedText(profile_name, Qt.TextElideMode.ElideRight, max(10, int(text_rect.width())))
-        painter.setPen(QColor("#f4f4f4"))
+        painter.setPen(QColor("#f0edea"))
         painter.drawText(text_rect, Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft, text)
 
         hover_row, hover_action = self.combo.popupHoverAction()
         is_this_row = hover_row == index.row()
-        pencil_color = QColor("#d7e6dd") if is_this_row and hover_action == "rename" else QColor(177, 192, 184, 205)
+        pencil_color = QColor("#e8e2dc") if is_this_row and hover_action == "rename" else QColor(177, 192, 184, 205)
         delete_color = QColor("#ffb8ae") if is_this_row and hover_action == "delete" else QColor(204, 170, 166, 198)
         self._draw_pencil(painter, QPointF(rect.right() - 42.0, rect.center().y()), pencil_color)
         self._draw_cross(painter, QPointF(rect.right() - 16.0, rect.center().y()), delete_color)
@@ -1110,7 +1110,7 @@ class AnimatedActionButton(QPushButton):
 
         border = QColor(255, 255, 255, int(34 + 38 * hover))
         if hover > 0:
-            border = QColor(45, 180, 95, int(85 + 80 * hover))
+            border = QColor(255, 32, 32, int(85 + 80 * hover))
 
         p.setPen(QPen(border, 1.0))
         p.setBrush(bg)
@@ -1126,11 +1126,11 @@ class AnimatedActionButton(QPushButton):
             sweep_w = rect.width() * 0.32
             sweep_x = rect.left() - sweep_w + (rect.width() + sweep_w * 2) * hover
             sweep = QRectF(sweep_x, rect.top(), sweep_w, rect.height())
-            p.setBrush(QColor(113, 255, 172, int(18 * hover)))
+            p.setBrush(QColor(255, 154, 146, int(18 * hover)))
             p.setPen(Qt.PenStyle.NoPen)
             p.drawRoundedRect(sweep, radius, radius)
 
-        text_color = QColor("#f5fff8" if self.isEnabled() else "#8f8f8f")
+        text_color = QColor("#f0edea" if self.isEnabled() else "#8a8580")
         p.setPen(text_color)
         font = p.font()
         font.setPixelSize(12)
@@ -1211,10 +1211,10 @@ class SegmentedControl(QWidget):
         for i, btn in enumerate(self._buttons):
             selected = i == self._current_index and self._mode_activated
             alpha = self._attention_alpha if (self._attention_enabled and not self._mode_activated) else 0
-            border = f"rgba(45,180,95,{max(70, alpha)})" if alpha > 0 else "rgba(255,255,255,38)"
-            bg = "rgba(45,180,95,210)" if selected else "rgba(255,255,255,10)"
+            border = f"rgba(255,32,32,{max(70, alpha)})" if alpha > 0 else "rgba(255,255,255,38)"
+            bg = "rgba(255,32,32,210)" if selected else "rgba(255,255,255,10)"
             color = "#ffffff" if selected else "#e9e9e9"
-            hover_bg = "rgba(45,180,95,54)" if not selected else "rgba(45,180,95,230)"
+            hover_bg = "rgba(255,32,32,54)" if not selected else "rgba(255,32,32,230)"
             btn.setStyleSheet(f"""
                 QPushButton {{
                     border: 1px solid {border};
@@ -1227,10 +1227,10 @@ class SegmentedControl(QWidget):
                 }}
                 QPushButton:hover {{
                     background: {hover_bg};
-                    border-color: rgba(45,180,95,165);
+                    border-color: rgba(255,32,32,165);
                 }}
                 QPushButton:pressed {{
-                    background: rgba(45,180,95,185);
+                    background: rgba(255,32,32,185);
                 }}
             """)
 
@@ -1446,17 +1446,17 @@ class TrafficModeSelector(QWidget):
             for rect in rects:
                 painter.drawRoundedRect(rect.adjusted(.5, .5, -.5, -.5), 8, 8)
         if self._vertical:
-            painter.setPen(QPen(QColor(62, 145, 91, 190), 1))
+            painter.setPen(QPen(QColor(106, 95, 90, 190), 1))
             painter.setBrush(QColor(43, 62, 52, 235))
         else:
             gradient = QLinearGradient(thumb.topLeft(), thumb.bottomRight())
-            gradient.setColorAt(0, QColor("#2f6f4d"))
-            gradient.setColorAt(1, QColor("#234f39"))
-            painter.setPen(QPen(QColor(80, 145, 105, 180), 1))
+            gradient.setColorAt(0, QColor("#8f1212"))
+            gradient.setColorAt(1, QColor("#3a1a16"))
+            painter.setPen(QPen(QColor(106, 95, 90, 180), 1))
             painter.setBrush(gradient)
         painter.drawRoundedRect(thumb, 8.0, 8.0)
         if not self._vertical and self.hasFocus():
-            painter.setPen(QPen(QColor("#87dfb0"), 1))
+            painter.setPen(QPen(QColor("#ffaaa0"), 1))
             painter.setBrush(Qt.BrushStyle.NoBrush)
             painter.drawRoundedRect(frame.adjusted(1, 1, -1, -1), 10, 10)
         painter.end()
@@ -1556,9 +1556,9 @@ class TrafficListOptionButton(QPushButton):
 
     def _sync_style(self) -> None:
         if not self._available:
-            border, bg, color = "#666666", "rgba(110,110,110,28)", "#929292"
+            border, bg, color = "#666666", "rgba(110,110,110,28)", "#8a8580"
         elif self.isChecked():
-            border, bg, color = "#2db45f", "rgba(45,180,95,48)", "#7ff0a8"
+            border, bg, color = "#ff2020", "rgba(255,32,32,48)", "#ff8078"
         else:
             border, bg, color = "#d34e54", "rgba(211,78,84,30)", "#ff9b9f"
         self.setStyleSheet(f"""
@@ -1578,7 +1578,7 @@ class TrafficListOptionButton(QPushButton):
             QPushButton:disabled {{
                 border-color: #666666;
                 background: rgba(110,110,110,28);
-                color: #929292;
+                color: #8a8580;
             }}
         """)
 
@@ -1752,17 +1752,17 @@ class SmallCircleButton(QPushButton):
             return border, fill, symbol
 
         if self._visual_active:
-            border = QColor(45, 180, 95, 238)
-            fill = QColor(45, 180, 95, 54)
-            symbol = QColor(138, 240, 176, 255)
+            border = QColor(255, 32, 32, 238)
+            fill = QColor(255, 32, 32, 54)
+            symbol = QColor(255, 170, 160, 255)
         else:
             border = QColor(120, 120, 120, 232)
             fill = QColor(110, 110, 110, 34)
             symbol = QColor(222, 222, 222, 245)
 
         if self.isChecked() and self._visual_active:
-            fill = QColor(45, 180, 95, 76)
-            symbol = QColor(167, 255, 198, 255)
+            fill = QColor(255, 32, 32, 76)
+            symbol = QColor(255, 200, 192, 255)
 
         if self.underMouse():
             fill.setAlpha(min(255, fill.alpha() + 18))
@@ -1890,9 +1890,9 @@ class SmallCircleButton(QPushButton):
         arc_rect = QRectF(rect).adjusted(1.6, 1.6, -1.6, -1.6)
         start_angle = int((90.0 - self._busy_phase) * 16)
 
-        tail = QColor(78, 231, 137, 118)
+        tail = QColor(255, 128, 120, 118)
         if self._visual_active:
-            tail = QColor(153, 255, 190, 118)
+            tail = QColor(255, 190, 180, 118)
 
         painter.setBrush(Qt.BrushStyle.NoBrush)
         painter.setPen(QPen(tail, 2.35, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
@@ -1994,12 +1994,12 @@ class SiteManagerTutorButton(QToolButton):
 
         if self._pulse_anim.state() == QPropertyAnimation.State.Running:
             glow_rect = QRectF(rect).adjusted(1.5, 1.5, -1.5, -1.5)
-            glow = QColor("#2db45f")
+            glow = QColor("#ff2020")
             glow.setAlpha(int(26 + 78 * pulse_wave))
             painter.setBrush(glow)
             painter.drawEllipse(glow_rect)
 
-            border = QColor("#66d58c")
+            border = QColor("#ff8a7a")
             border.setAlpha(int(95 + 120 * pulse_wave))
             painter.setPen(QPen(border, 2.2))
             painter.setBrush(Qt.BrushStyle.NoBrush)
@@ -2011,7 +2011,7 @@ class SiteManagerTutorButton(QToolButton):
             painter.drawEllipse(QRectF(rect).adjusted(6, 6, -6, -6))
 
         badge_rect = QRectF(rect).adjusted(5, 5, -5, -5)
-        badge_color = QColor("#279f55" if self.isDown() else "#2db45f")
+        badge_color = QColor("#d10000" if self.isDown() else "#ff2020")
         painter.setPen(QPen(QColor(255, 255, 255, 52), 1.0))
         painter.setBrush(badge_color)
         painter.drawEllipse(badge_rect)

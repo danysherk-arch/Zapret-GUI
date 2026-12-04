@@ -285,22 +285,22 @@ def _apply_unified_qt_style(app: QApplication) -> None:
         pass
 
     palette = QPalette()
-    palette.setColor(QPalette.ColorRole.Window, QColor("#171717"))
-    palette.setColor(QPalette.ColorRole.WindowText, QColor("#f2f2f2"))
-    palette.setColor(QPalette.ColorRole.Base, QColor("#111111"))
-    palette.setColor(QPalette.ColorRole.AlternateBase, QColor("#1c1c1c"))
-    palette.setColor(QPalette.ColorRole.ToolTipBase, QColor("#1f1f1f"))
-    palette.setColor(QPalette.ColorRole.ToolTipText, QColor("#f2f2f2"))
-    palette.setColor(QPalette.ColorRole.Text, QColor("#f2f2f2"))
-    palette.setColor(QPalette.ColorRole.Button, QColor("#202020"))
-    palette.setColor(QPalette.ColorRole.ButtonText, QColor("#f7f7f7"))
+    palette.setColor(QPalette.ColorRole.Window, QColor("#0a0a0a"))
+    palette.setColor(QPalette.ColorRole.WindowText, QColor("#f0edea"))
+    palette.setColor(QPalette.ColorRole.Base, QColor("#0d0b0b"))
+    palette.setColor(QPalette.ColorRole.AlternateBase, QColor("#151212"))
+    palette.setColor(QPalette.ColorRole.ToolTipBase, QColor("#161313"))
+    palette.setColor(QPalette.ColorRole.ToolTipText, QColor("#f0edea"))
+    palette.setColor(QPalette.ColorRole.Text, QColor("#f0edea"))
+    palette.setColor(QPalette.ColorRole.Button, QColor("#181212"))
+    palette.setColor(QPalette.ColorRole.ButtonText, QColor("#f2efec"))
     palette.setColor(QPalette.ColorRole.BrightText, QColor("#ffffff"))
-    palette.setColor(QPalette.ColorRole.Highlight, QColor("#2db45f"))
+    palette.setColor(QPalette.ColorRole.Highlight, QColor("#ff2020"))
     palette.setColor(QPalette.ColorRole.HighlightedText, QColor("#ffffff"))
     palette.setColor(QPalette.ColorRole.PlaceholderText, QColor(190, 190, 190, 180))
-    palette.setColor(QPalette.ColorGroup.Disabled, QPalette.ColorRole.Text, QColor("#989898"))
-    palette.setColor(QPalette.ColorGroup.Disabled, QPalette.ColorRole.ButtonText, QColor("#a1a1a1"))
-    palette.setColor(QPalette.ColorGroup.Disabled, QPalette.ColorRole.WindowText, QColor("#a1a1a1"))
+    palette.setColor(QPalette.ColorGroup.Disabled, QPalette.ColorRole.Text, QColor("#8a8580"))
+    palette.setColor(QPalette.ColorGroup.Disabled, QPalette.ColorRole.ButtonText, QColor("#8f8a85"))
+    palette.setColor(QPalette.ColorGroup.Disabled, QPalette.ColorRole.WindowText, QColor("#8f8a85"))
     try:
         app.setPalette(palette)
     except Exception:
@@ -403,9 +403,9 @@ def _make_window_content_layout(
 def _paint_app_surface(painter: QPainter, rect: QRectF, accented: bool = False) -> None:
     path = _rounded_window_path(rect)
     bg = QLinearGradient(rect.topLeft(), rect.bottomRight())
-    bg.setColorAt(0.00, QColor("#191b1b"))
-    bg.setColorAt(0.46, QColor("#111313"))
-    bg.setColorAt(1.00, QColor("#0c0e0e"))
+    bg.setColorAt(0.00, QColor("#181010"))
+    bg.setColorAt(0.46, QColor("#100c0c"))
+    bg.setColorAt(1.00, QColor("#0a0808"))
 
     painter.save()
     painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
@@ -418,14 +418,14 @@ def _paint_app_surface(painter: QPainter, rect: QRectF, accented: bool = False) 
     for x in range(-int(rect.height()), int(rect.width() + rect.height()), stripe_step):
         painter.drawLine(QPoint(x, int(rect.height())), QPoint(x + int(rect.height()), 0))
 
-    painter.setPen(QPen(QColor(45, 180, 95, 22 if accented else 14), 1.0))
+    painter.setPen(QPen(QColor(255, 32, 32, 22 if accented else 14), 1.0))
     for x in range(-int(rect.height()) + stripe_step // 2, int(rect.width() + rect.height()), stripe_step * 3):
         painter.drawLine(QPoint(x, int(rect.height())), QPoint(x + int(rect.height()), 0))
 
     edge = QLinearGradient(rect.left(), rect.top(), rect.right(), rect.top())
-    edge.setColorAt(0.0, QColor(45, 180, 95, 0))
-    edge.setColorAt(0.5, QColor(45, 180, 95, 34 if accented else 22))
-    edge.setColorAt(1.0, QColor(45, 180, 95, 0))
+    edge.setColorAt(0.0, QColor(255, 32, 32, 0))
+    edge.setColorAt(0.5, QColor(255, 32, 32, 34 if accented else 22))
+    edge.setColorAt(1.0, QColor(255, 32, 32, 0))
     painter.setPen(Qt.PenStyle.NoPen)
     painter.setBrush(QBrush(edge))
     painter.drawRect(QRectF(rect.left(), rect.top(), rect.width(), 1.2))
@@ -433,20 +433,34 @@ def _paint_app_surface(painter: QPainter, rect: QRectF, accented: bool = False) 
     painter.setPen(QPen(QColor(255, 255, 255, 24 if accented else 18), 1.0))
     painter.setBrush(Qt.BrushStyle.NoBrush)
     painter.drawPath(path)
+
+    # fckntears: тихие скан-линии — носитель помнит, что это кассета
+    scan_alpha = 9 if accented else 6
+    painter.setPen(QPen(QColor(0, 0, 0, scan_alpha * 3), 1.0))
+    y = 0
+    while y < int(rect.height()):
+        painter.drawLine(QPoint(int(rect.left()), y), QPoint(int(rect.right()), y))
+        y += 3
+    painter.setPen(QPen(QColor(255, 32, 32, scan_alpha), 1.0))
+    y = 1
+    while y < int(rect.height()):
+        painter.drawLine(QPoint(int(rect.left()), y), QPoint(int(rect.right()), y))
+        y += 96
+
     painter.restore()
 
 
 def _app_dialog_stylesheet() -> str:
     return """
         QDialog {
-            color: #f2f2f2;
+            color: #f0edea;
             background: transparent;
         }
         QLabel {
-            color: #f2f2f2;
+            color: #f0edea;
         }
         QCheckBox {
-            color: #f1f1f1;
+            color: #efedea;
             spacing: 7px;
         }
         QPushButton {
@@ -454,37 +468,37 @@ def _app_dialog_stylesheet() -> str:
             border: 1px solid rgba(255,255,255,0.14);
             border-radius: 8px;
             background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
-                stop:0 rgba(44,50,50,235),
-                stop:0.36 rgba(34,40,40,238),
-                stop:0.72 rgba(24,30,29,238),
-                stop:1 rgba(26,49,36,235));
-            color: #f6fff8;
+                stop:0 rgba(46,34,33,235),
+                stop:0.36 rgba(36,27,26,238),
+                stop:0.72 rgba(24,18,17,238),
+                stop:1 rgba(46,18,16,235));
+            color: #f0edea;
             font-weight: 600;
             padding: 0 10px;
         }
         QPushButton:hover {
-            border-color: rgba(45,180,95,0.72);
+            border-color: rgba(255,32,32,0.72);
             background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
-                stop:0 rgba(54,64,61,240),
-                stop:0.38 rgba(40,49,46,240),
-                stop:0.74 rgba(29,39,35,240),
-                stop:1 rgba(33,79,51,238));
+                stop:0 rgba(52,40,38,240),
+                stop:0.38 rgba(40,30,28,240),
+                stop:0.74 rgba(30,22,21,240),
+                stop:1 rgba(64,20,18,238));
         }
         QPushButton:pressed {
             background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
-                stop:0 rgba(28,35,33,245),
-                stop:1 rgba(38,96,58,242));
+                stop:0 rgba(26,20,19,245),
+                stop:1 rgba(80,24,22,242));
         }
         QPushButton:disabled {
-            color: #929292;
+            color: #8a8580;
             border-color: rgba(255,255,255,0.08);
             background: rgba(255,255,255,0.035);
         }
         QToolButton {
-            color: #f3f3f3;
+            color: #f0edea;
         }
         QLineEdit, QTextBrowser, QListWidget {
-            color: #f2f2f2;
+            color: #f0edea;
             background: rgba(255,255,255,0.026);
             border: 1px solid rgba(255,255,255,0.12);
             border-radius: 8px;
@@ -554,8 +568,8 @@ class CustomTitleBar(QWidget):
                 min-height: 0;
             }
             QPushButton#titleButton:hover {
-                border-color: rgba(45,180,95,0.55);
-                background: rgba(45,180,95,0.14);
+                border-color: rgba(255,32,32,0.55);
+                background: rgba(255,32,32,0.14);
             }
             QPushButton#titleCloseButton:hover {
                 border-color: rgba(226,84,84,0.66);
@@ -768,10 +782,10 @@ class TextInputDialog(StyledDialog):
                 border: 1px solid rgba(255,255,255,0.13);
                 background: rgba(255,255,255,0.045);
                 color: #f5f5f5;
-                selection-background-color: rgba(45,180,95,0.55);
+                selection-background-color: rgba(255,32,32,0.55);
             }
             QLineEdit:focus {
-                border-color: rgba(45,180,95,0.72);
+                border-color: rgba(255,32,32,0.72);
                 background: rgba(255,255,255,0.060);
             }
         """)

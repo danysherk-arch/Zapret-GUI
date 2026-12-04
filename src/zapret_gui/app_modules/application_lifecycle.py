@@ -340,7 +340,7 @@ def main():
         post_update_splash.setAlignment(Qt.AlignmentFlag.AlignCenter)
         post_update_splash.setFixedSize(390, 120)
         post_update_splash.setStyleSheet(
-            "QLabel { background:#171717; color:#f2f2f2; "
+            "QLabel { background:#0a0a0a; color:#f0edea; "
             "font: 600 11pt 'Segoe UI'; border:1px solid rgba(255,255,255,0.14); "
             "border-radius:12px; padding:18px; }"
         )

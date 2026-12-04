@@ -2737,11 +2737,11 @@ class MainWindow(QWidget):
                 border-radius: 5px;
             }
             QScrollBar::handle:vertical {
-                background: #2db45f;
+                background: #ff2020;
                 min-height: 34px;
                 border-radius: 5px;
             }
-            QScrollBar::handle:vertical:hover { background: #47d078; }
+            QScrollBar::handle:vertical:hover { background: #ff4d4d; }
             QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
                 height: 0px;
                 border: none;
@@ -2761,12 +2761,12 @@ class MainWindow(QWidget):
         scroll_hint.setAlignment(Qt.AlignmentFlag.AlignCenter)
         scroll_hint.setStyleSheet("""
             QLabel {
-                color: rgba(45,180,95,0.98);
+                color: rgba(255,32,32,0.98);
                 font-weight: 700;
                 padding: 5px 8px;
-                border: 1px solid rgba(45,180,95,0.35);
+                border: 1px solid rgba(255,32,32,0.35);
                 border-radius: 8px;
-                background: rgba(45,180,95,0.08);
+                background: rgba(255,32,32,0.08);
             }
         """)
         layout.addWidget(scroll_hint)
@@ -3070,11 +3070,11 @@ class MainWindow(QWidget):
 
         self.powered_lbl = QLabel(
             'Powered by '
-            '<span style="color:#2ecc71;">Medvedeff</span>'
+            '<span style="color:#ff2020;">Medvedeff</span>'
             ' & '
             '<span style="color:#e74c3c;">Zapret</span>'
             ' & '
-            '<span style="color:#2ecc71;">Flowseal</span>'
+            '<span style="color:#ff2020;">Flowseal</span>'
         )
 
         self.powered_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -3147,10 +3147,10 @@ class MainWindow(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_OpaquePaintEvent, False)
         self.setStyleSheet("""
             QWidget#mainWindowRoot {
-                color: #f2f2f2;
+                color: #f0edea;
             }
             QLabel#statusLabel {
-                color: #f4f4f4;
+                color: #f0edea;
                 font-size: 12px;
                 font-weight: 600;
                 padding: 0;
@@ -3170,7 +3170,7 @@ class MainWindow(QWidget):
                 border-radius: 8px;
                 background: transparent;
                 color: #f5f5f5;
-                selection-background-color: #2db45f;
+                selection-background-color: #ff2020;
                 selection-color: white;
                 font-size: 12px;
                 combobox-popup: 0;
@@ -3387,7 +3387,7 @@ class MainWindow(QWidget):
             color = "#e6b84b"
             heading = "Ai DNS: проверка relay…"
         elif not active and failed:
-            color = "#d46060"
+            color = "#d94b4b"
             heading = "Ai DNS не запущен: relay недоступен"
         elif not active:
             color = "#8a8a8a"
@@ -3396,10 +3396,10 @@ class MainWindow(QWidget):
             color = "#e6b84b"
             heading = "Ai DNS включён частично"
         elif working:
-            color = "#2db45f"
+            color = "#ff2020"
             heading = "Ai DNS работает полностью"
         else:
-            color = "#d46060"
+            color = "#d94b4b"
             heading = "Ai DNS: relay недоступен"
 
         tooltip_lines = [heading]
@@ -4264,7 +4264,7 @@ class MainWindow(QWidget):
         def make_panel(heading: str) -> tuple[QFrame, QVBoxLayout]:
             panel = QFrame(dlg)
             panel.setStyleSheet(
-                "QFrame { background:rgba(8,16,12,145); border:1px solid rgba(91,224,142,78); border-radius:8px; }"
+                "QFrame { background:rgba(16,8,8,145); border:1px solid rgba(255,90,90,78); border-radius:8px; }"
             )
             panel_layout = QVBoxLayout(panel)
             panel_layout.setContentsMargins(13, 12, 13, 12)
@@ -4282,14 +4282,14 @@ class MainWindow(QWidget):
         bad = list(standard.get("bad", []) or [])
         if not standard:
             no_data = QLabel("Ещё не запускался." if self.lang == "ru" else "Has not been run yet.", standard_panel)
-            no_data.setStyleSheet("color:rgba(218,225,220,185); border:none; background:transparent;")
+            no_data.setStyleSheet("color:rgba(240,237,234,185); border:none; background:transparent;")
             standard_layout.addWidget(no_data)
         else:
             best_label = QLabel(
                 ("Лучший профиль\n" if self.lang == "ru" else "Best profile\n") + (best or "—"), standard_panel
             )
             best_label.setWordWrap(True)
-            best_label.setStyleSheet("color:#a5f2c1; font-size:13px; font-weight:700; border:none; background:transparent;")
+            best_label.setStyleSheet("color:#ffb0a4; font-size:13px; font-weight:700; border:none; background:transparent;")
             standard_layout.addWidget(best_label)
             for label_text, items in (
                 ("Рабочие" if self.lang == "ru" else "Working", good),
@@ -4302,7 +4302,7 @@ class MainWindow(QWidget):
                 standard_layout.addWidget(section)
                 if len(items) > 3:
                     more = QPushButton("Показать весь список" if self.lang == "ru" else "Show full list", standard_panel)
-                    more.setStyleSheet("QPushButton { color:#7ce7a7; text-align:left; border:none; background:transparent; padding:0; }")
+                    more.setStyleSheet("QPushButton { color:#ffa396; text-align:left; border:none; background:transparent; padding:0; }")
                     more.clicked.connect(lambda _=False, values=items, caption=label_text: _show_centered_message(
                         dlg, QMessageBox.Icon.NoIcon, caption, "\n".join(values)
                     ))
@@ -4310,7 +4310,7 @@ class MainWindow(QWidget):
             updated = str(standard.get("updated_at", "") or "")
             if updated:
                 stamp = QLabel(updated, standard_panel)
-                stamp.setStyleSheet("color:rgba(190,201,194,155); font-size:10px; border:none; background:transparent;")
+                stamp.setStyleSheet("color:rgba(200,192,186,155); font-size:10px; border:none; background:transparent;")
                 standard_layout.addWidget(stamp)
         standard_layout.addStretch(1)
 
@@ -4320,19 +4320,19 @@ class MainWindow(QWidget):
         adaptive_path = str(adaptive.get("path", "") or "")
         if not adaptive:
             no_data = QLabel("Ещё не создавалась." if self.lang == "ru" else "Has not been created yet.", adaptive_panel)
-            no_data.setStyleSheet("color:rgba(218,225,220,185); border:none; background:transparent;")
+            no_data.setStyleSheet("color:rgba(240,237,234,185); border:none; background:transparent;")
             adaptive_layout.addWidget(no_data)
         else:
             name_row = QHBoxLayout()
             name = QLabel(str(adaptive.get("name", "") or "—"), adaptive_panel)
             name.setWordWrap(True)
-            name.setStyleSheet("color:#a5f2c1; font-size:13px; font-weight:700; border:none; background:transparent;")
+            name.setStyleSheet("color:#ffb0a4; font-size:13px; font-weight:700; border:none; background:transparent;")
             name_row.addWidget(name, 1)
             folder = QToolButton(adaptive_panel)
             folder.setText("📁")
             folder.setToolTip("Открыть папку" if self.lang == "ru" else "Open folder")
             folder.setFixedSize(28, 28)
-            folder.setStyleSheet("QToolButton { color:#75dca0; border:1px solid rgba(98,216,145,95); border-radius:6px; background:transparent; }")
+            folder.setStyleSheet("QToolButton { color:#ff9a8e; border:1px solid rgba(255,80,80,95); border-radius:6px; background:transparent; }")
             folder.clicked.connect(lambda: QDesktopServices.openUrl(QUrl.fromLocalFile(str(Path(adaptive_path).parent))))
             name_row.addWidget(folder)
             adaptive_layout.addLayout(name_row)
@@ -4344,7 +4344,7 @@ class MainWindow(QWidget):
             methods_label.setStyleSheet("color:rgba(231,240,234,225); border:none; background:transparent;")
             adaptive_layout.addWidget(methods_label)
             stamp = QLabel(str(adaptive.get("updated_at", "") or ""), adaptive_panel)
-            stamp.setStyleSheet("color:rgba(190,201,194,155); font-size:10px; border:none; background:transparent;")
+            stamp.setStyleSheet("color:rgba(200,192,186,155); font-size:10px; border:none; background:transparent;")
             adaptive_layout.addWidget(stamp)
         adaptive_layout.addStretch(1)
         columns.addWidget(standard_panel, 1)

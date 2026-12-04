@@ -1690,11 +1690,11 @@ translations = {
         <b>1.</b> Выберите из выпадающего списка <b>профиль настроек</b>, затем нажмите на <span style="display:inline-block; padding:2px 8px; border-radius:8px; background:#d94b4b; color:white;"><b>большую красную кнопку</b></span>, чтобы запустить обход блокировок. Если выбранный профиль не сработал, переходите к следующему.<br><br>
         <b>2.</b> Проверить, работает ли текущий профиль можно, например на: <a href="https://www.youtube.com">@YouTube</a> или <a href="https://discord.com/">@Discord</a><br><br>
         <b>3.</b> В настройках можно включить <b>Автозапуск</b> вместе с Windows и выбрать профиль для автозапуска. А также проверить обновления списков и приложения.<br><br>
-        <b>4.</b> Игровой режим <span style="display:inline-block; min-width:18px; padding:2px 7px; border-radius:999px; background:#2db45f; color:white;"><b>G</b></span> активирует Game Filters, чтобы обходить блокировки игровых сервисов. Его можно настроить по <b>шестерёнке</b> рядом с ним.<br><br>
-        <b>5.</b> Кнопка <span style="display:inline-block; min-width:18px; padding:2px 7px; border-radius:999px; background:#2db45f; color:white;"><b>A</b></span> открывает два режима автоподбора: перебор готовых стратегий и создание новой адаптивной стратегии с проверкой подключения.<br><br>
-        <b>6.</b> Кнопка <span style="display:inline-block; min-width:22px; padding:2px 7px; border-radius:999px; background:#2db45f; color:white;"><b>Ai</b></span> открывает для доступ к недоступным нейросетям БЕЗ VPN.<br><br>
-        <b>7.</b> Инструкцию по использованию Менеджера сайтов можно открыть по кнопке <span style="display:inline-block; min-width:18px; padding:2px 7px; border-radius:999px; background:#2db45f; color:white;"><b>i</b></span> внутри окна, либо по этой кнопке:
-        <a href="app://site-manager-tutorial" style="display:inline-block; padding:3px 10px; border-radius:8px; background:#2db45f; color:white; text-decoration:none;"><b>Нажми сюда</b></a>
+        <b>4.</b> Игровой режим <span style="display:inline-block; min-width:18px; padding:2px 7px; border-radius:999px; background:#ff2020; color:white;"><b>G</b></span> активирует Game Filters, чтобы обходить блокировки игровых сервисов. Его можно настроить по <b>шестерёнке</b> рядом с ним.<br><br>
+        <b>5.</b> Кнопка <span style="display:inline-block; min-width:18px; padding:2px 7px; border-radius:999px; background:#ff2020; color:white;"><b>A</b></span> открывает два режима автоподбора: перебор готовых стратегий и создание новой адаптивной стратегии с проверкой подключения.<br><br>
+        <b>6.</b> Кнопка <span style="display:inline-block; min-width:22px; padding:2px 7px; border-radius:999px; background:#ff2020; color:white;"><b>Ai</b></span> открывает для доступ к недоступным нейросетям БЕЗ VPN.<br><br>
+        <b>7.</b> Инструкцию по использованию Менеджера сайтов можно открыть по кнопке <span style="display:inline-block; min-width:18px; padding:2px 7px; border-radius:999px; background:#ff2020; color:white;"><b>i</b></span> внутри окна, либо по этой кнопке:
+        <a href="app://site-manager-tutorial" style="display:inline-block; padding:3px 10px; border-radius:8px; background:#ff2020; color:white; text-decoration:none;"><b>Нажми сюда</b></a>
         """,
         'Enable bypass': 'Включить обход',
         'Disable bypass': 'Выключить обход',
@@ -1741,14 +1741,14 @@ translations = {
         'Traffic applications invalid': 'The application list is too large or contains invalid paths.',
         'Instruction Text': """
         <b>1.</b> Select a <b>profile</b> from the dropdown list, then click the <span style="display:inline-block; padding:2px 8px; border-radius:8px; background:#d94b4b; color:white;"><b>big red button</b></span> to start the bypass. <i>By default, profile <b>General (ALT)</b> is used.</i><br><br>
-        <b>2.</b> If the selected profile does not work, stop bypass with the <span style="display:inline-block; padding:2px 8px; border-radius:8px; background:#2db45f; color:white;"><b>green button</b></span> and choose another profile.<br><br>
+        <b>2.</b> If the selected profile does not work, stop bypass with the <span style="display:inline-block; padding:2px 8px; border-radius:8px; background:#ff2020; color:white;"><b>green button</b></span> and choose another profile.<br><br>
         <b>3.</b> In settings you can enable <b>Autostart</b> with Windows and choose a profile for autostart.<br><br>
         <b>4.</b> To check if bypass works — try opening websites that were blocked for you, or test on: <a href="https://www.youtube.com">@YouTube</a> or <a href="https://discord.com/">@Discord</a><br><br>
-        <b>5.</b> Game mode <span style="display:inline-block; min-width:18px; padding:2px 7px; border-radius:999px; background:#2db45f; color:white;"><b>G</b></span> enables Game Filters for blocked game services. Use the gear button next to it for settings.<br><br>
-        <b>6.</b> Button <span style="display:inline-block; min-width:18px; padding:2px 7px; border-radius:999px; background:#2db45f; color:white;"><b>A</b></span> opens two modes: a scan of ready-made strategies and a new adaptive strategy builder with connection validation.<br><br>
-        <b>7.</b> Button <span style="display:inline-block; min-width:22px; padding:2px 7px; border-radius:999px; background:#2db45f; color:white;"><b>Ai</b></span> enables Ai DNS for restricted neural-network services.<br><br>
-        <b>8.</b> You can open the Site Manager guide from the <span style="display:inline-block; min-width:18px; padding:2px 7px; border-radius:999px; background:#2db45f; color:white;"><b>i</b></span> button inside that window, or by pressing this button:
-        <a href="app://site-manager-tutorial" style="display:inline-block; padding:3px 10px; border-radius:8px; background:#2db45f; color:white; text-decoration:none;"><b>Click here</b></a>
+        <b>5.</b> Game mode <span style="display:inline-block; min-width:18px; padding:2px 7px; border-radius:999px; background:#ff2020; color:white;"><b>G</b></span> enables Game Filters for blocked game services. Use the gear button next to it for settings.<br><br>
+        <b>6.</b> Button <span style="display:inline-block; min-width:18px; padding:2px 7px; border-radius:999px; background:#ff2020; color:white;"><b>A</b></span> opens two modes: a scan of ready-made strategies and a new adaptive strategy builder with connection validation.<br><br>
+        <b>7.</b> Button <span style="display:inline-block; min-width:22px; padding:2px 7px; border-radius:999px; background:#ff2020; color:white;"><b>Ai</b></span> enables Ai DNS for restricted neural-network services.<br><br>
+        <b>8.</b> You can open the Site Manager guide from the <span style="display:inline-block; min-width:18px; padding:2px 7px; border-radius:999px; background:#ff2020; color:white;"><b>i</b></span> button inside that window, or by pressing this button:
+        <a href="app://site-manager-tutorial" style="display:inline-block; padding:3px 10px; border-radius:8px; background:#ff2020; color:white; text-decoration:none;"><b>Click here</b></a>
         """,
         'Enable bypass': 'Enable bypass',
         'Disable bypass': 'Disable bypass',
